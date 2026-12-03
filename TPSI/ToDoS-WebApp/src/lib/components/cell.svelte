@@ -1,7 +1,9 @@
 <script>
+  import { fade } from "svelte/transition";
+
     export let isLast = false;
 </script>
-<div class="cell {isLast ? 'last-cell' : ''}">
+<div class="cell {isLast ? 'last-cell' : ''}" in:fade="{{duration: 700}}" out:fade={{duration: 350}}>
     <slot/>
 </div>
 <style>

@@ -5,6 +5,7 @@
   import { createEventDispatcher } from "svelte";
 
   export let todo;
+  let old_priority = todo.priority;
   const dispatch = createEventDispatcher();
 
   // @ts-ignore
@@ -23,6 +24,13 @@
     // @ts-ignore
     document.getElementById(todo.id).blur();
   };
+
+  $:{
+    if (todo.priority != old_priority){
+      old_priority = todo.priority;
+      itemChange('update');
+    }
+  }
 </script>
 
 <Cell>{todo.id}</Cell>
@@ -44,7 +52,7 @@
     disabled={todo.done}
   /></Cell
 >
-<Cell><Priority disable={todo.done}/></Cell>
+<Cell><Priority bind:prio={todo.prio} disable={todo.done}/></Cell>
 <Cell isLast={true}
   ><Icon
     nome="delete_forever"
